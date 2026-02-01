@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --pink-main: #ff4d6d;
+            --pink-light: #ff8fa3;
+            --pink-bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            position: relative;
+            width: 350px;
+            min-height: 400px;
+            border: 2px solid var(--pink-light);
+            z-index: 10;
+        }
+
+        /* Heart Animation */
+        .heart-main {
+            font-size: 80px;
+            color: var(--pink-main);
+            animation: beat 0.8s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        h1 {
+            color: var(--pink-main);
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: var(--pink-main);
+            color: white;
+            animation: vibrate 0.3s infinite;
+            box-shadow: 0 0 15px var(--pink-main);
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        #noBtn {
+            background-color: var(--pink-light);
+            color: white;
+            position: absolute;
+        }
+
+        /* Success State */
+        .hidden { display: none !important; }
+
+        #celebration {
+            text-align: center;
+        }
+
+        .rose-img {
+            width: 200px;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        .floating-text {
+            position: fixed;
+            color: var(--pink-main);
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 3s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz-ui">
+            <div class="heart-main">❤️</div>
+            <h1>Will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <h1 style="font-size: 32px;">YAY! ❤️</h1>
+            <img src="rose.jpg" alt="Rose" class="rose-img">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const container = document.getElementById('container');
+        const quizUi = document.getElementById('quiz-ui');
+        const celebration = document.getElementById('celebration');
+
+        // Move the "No" button randomly within the box
+        noBtn.addEventListener('click', () => {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate max ranges within the container padding
+            const maxX = containerRect.width - btnRect.width - 40;
+            const maxY = containerRect.height - btnRect.height - 40;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+
+        // Trigger the celebration
+        yesBtn.addEventListener('click', () => {
+            quizUi.classList.add('hidden');
+            celebration.classList.remove('hidden');
+            
+            // Start the infinite loops
+            setInterval(createFloatingLove, 300);
+            setInterval(createFloatingText, 500);
+        });
+
+        function createFloatingLove() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'floating-text';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function createFloatingText() {
+            const text = document.createElement('div');
+            text.innerHTML = 'MY LOVE';
+            text.className = 'floating-text';
+            text.style.left = Math.random() * 100 + 'vw';
+            text.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            text.style.color = '#ff4d6d';
+            document.body.appendChild(text);
+            
+            setTimeout(() => text.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
